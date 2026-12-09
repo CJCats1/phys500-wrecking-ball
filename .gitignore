@@ -1,0 +1,26 @@
+build/
+external/
+imgui.ini
+core
+core.*
+
+# Generated previews, recordings, diagnostics, and working exports.
+/.DS_Store
+/*.png
+/*.mp4
+/*.csv
+*.log
+__pycache__/
+/presentation/.build/
+/presentation/assets/
+/presentation/output/*
+!/presentation/output/PHYS500_Wrecking_Ball_Seven_Slides.pptx
+/writeup/build/
+/animation/build/
+
+# Local credentials and editor state.
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
