@@ -1,17 +1,17 @@
 # Fully GPU-based crane experiment
 
-Build with `./tools/build_app.sh -DWRECKING_GPU_EXPERIMENT=ON` and launch
+Build with `./tools/build_app.sh` and launch
 `./build/gpu_full_crane` from FinalProject. Requires OpenGL 4.3 and a working
 graphics display. The shader is loaded from `src/gpu/full_scene.glsl` using
 its source path embedded at build time; retain that file when running.
 
-This executable does not link Chrono. Simulation runs in compute shaders:
+This executable uses the project-owned GPU physics solver. Simulation runs in compute shaders:
 28 rotating rigid bodies (chassis, cab, boom, ball and 24 wall blocks), two
 128-node belts, gravity, ground and body contacts, crane joints, motor targets,
 a tension-only cable, and chassis traction. The CPU sends controls and dispatches
 GPU work; it reads state once per rendered frame for drawing and diagnostics.
 There is no CPU contact solve, physics integration, or per-step force readback.
-The CPU and hybrid executables remain available separately.
+The earlier CPU and hybrid implementations are available only in Git history.
 
 ## Controls
 
@@ -46,7 +46,7 @@ approximate position-based contact model; restitution is not calibrated, and the
 acceleration. The wall uses all-pairs contact checks, appropriate for 28 bodies.
 It is not intended to scale unchanged to thousands of blocks.
 
-This is an experimental position-based solver, not a port of Chrono's NSC model.
+This is an experimental position-based solver.
 Its mass/inertia response, motor work, momentum/energy behavior, contact detail
 and timestep convergence are not validated as physically equivalent. A frame
 rate improvement does not establish physical accuracy. All simulation states

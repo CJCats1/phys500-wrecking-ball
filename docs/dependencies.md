@@ -1,17 +1,23 @@
-# Dependencies
-- Chrono 9.0.1, 2617649bf687456328a122b63dc0bb64df91394a; BSD-3-Clause.
-- Eigen 3.4.0, headers from the existing Unreal third-party installation; MPL-2.0.
-- Raylib 5.5, existing local source checkout used by homework 1; zlib license.
-- rlImGui Raylib_5_5, 118221c8a532501a3c2c236b62950877cbefc2b4; zlib license.
-- Dear ImGui v1.92.7, dac07199cfd761113d966eb8ad739254e10df2fe; MIT license.
-Original licenses remain in the corresponding dependency source directories.
+# GPU build dependencies
 
-Compatibility references checked during implementation:
-https://github.com/raylib-extras/rlImGui/tree/Raylib_5_5
-https://github.com/projectchrono/chrono/releases/tag/9.0.1
-The local pinned headers are the API source used for this implementation.
-No Chrono rendering module is enabled. Vehicle is disabled for this initial gate.
+The project no longer requires Chrono, Eigen, or OpenMP. CMake downloads these
+sources automatically unless local-source overrides are supplied:
 
-Restore the UI sources with:
-    git clone --depth 1 --branch Raylib_5_5 https://github.com/raylib-extras/rlImGui.git external/rlImGui
-    git clone --depth 1 --branch v1.92.7 https://github.com/ocornut/imgui.git external/imgui
+- raylib 5.5, zlib license.
+- Dear ImGui v1.92.7, commit `dac07199cfd761113d966eb8ad739254e10df2fe`, MIT license.
+- rlImGui Raylib_5_5, commit `118221c8a532501a3c2c236b62950877cbefc2b4`, zlib license.
+
+Upstream repositories: https://github.com/raysan5/raylib,
+https://github.com/ocornut/imgui, https://github.com/raylib-extras/rlImGui.
+Licenses remain in the fetched source directories. Sources are stored under
+the build directory's `_deps` folder and are not committed.
+
+Requires CMake 3.24+, a C/C++ compiler with C++17, Git, OpenGL development
+headers, X11/audio development headers on Linux, and an OpenGL 4.3 driver.
+Optional video export requires ffmpeg with libx264.
+
+For offline/local builds, use `WRECKING_RAYLIB_SOURCE_DIR`,
+`WRECKING_IMGUI_SOURCE_DIR`, and `WRECKING_RLIMGUI_SOURCE_DIR` CMake paths.
+An existing `external/raylib` checkout is detected automatically; existing
+`external/imgui` and `external/rlImGui` are the default local UI paths.
+No prebuilt physics libraries are linked.

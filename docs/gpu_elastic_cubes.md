@@ -2,7 +2,7 @@
 
 The next unfinished numbered milestone in the supplied brief was the volumetric
 Hookean cube and elastic field. This implementation extends the preferred
-`gpu_full_crane` app; the CPU/Chrono and hybrid experiments are retained. It does
+`gpu_full_crane` app; the earlier CPU/hybrid experiments have since been removed from the working tree. It does
 not certify the GPU prototype as meeting the brief's separate double-precision,
 bounded-actuator, detailed-track, massive-rope, or final accuracy requirements.
 
